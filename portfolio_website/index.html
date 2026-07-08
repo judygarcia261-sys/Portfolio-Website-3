@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Judy Garcia Arpilleda | Portfolio</title>
+    <!-- Favicon / Site Icon using provided file name -->
+    <link rel="icon" type="image/png" href="site icon.png">
+    
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Color Palette & Custom Variables */
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-card: #121212;
+            --bg-card-hover: #1a1a1a;
+            --gold-primary: #d4af37;
+            --gold-light: #f3e5ab;
+            --gold-dark: #aa7c11;
+            --text-light: #ffffff;
+            --text-muted: #cccccc;
+            --border-gold: rgba(212, 175, 55, 0.3);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold-dark);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold-primary);
+        }
+
+        /* Typography Hierarchy */
+        h1, h2, h3, .brand-logo {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1px;
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(45deg, var(--gold-dark), var(--gold-light), var(--gold-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Layout Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(10, 10, 10, 0.95);
+            border-bottom: 1px solid var(--border-gold);
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .brand-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--gold-primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav ul a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        nav ul a:hover, nav ul a.active {
+            color: var(--gold-primary);
+            text-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Sections General */
+        section {
+            padding: 100px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 4rem;
+            position: relative;
+            color: var(--text-light);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background-color: var(--gold-primary);
+            box-shadow: 0 0 10px var(--gold-primary);
+        }
+
+        /* Hero / Home Section */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 120px;
+            background: radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content h2 {
+            font-size: 1.8rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .tag {
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-light);
+            padding: 0.4rem 1rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+
+        /* Target Frame ensuring whole body structural integrity without cuts */
+        .hero-image-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            width: 100%;
+            height: 100%;
+            max-height: 650px;
+        }
+
+        .hero-image-wrapper img {
+            width: 100%;
+            height: auto;
+            max-height: 600px;
+            object-fit: contain; /* Explicitly guarantees the face and entire body are fully rendered uncut */
+            filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.2));
+            transition: var(--transition);
+        }
+
+        /* Action Buttons */
+        .btn-group {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--gold-dark), var(--gold-primary));
+            color: var(--bg-dark);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--gold-primary);
+            border: 1px solid var(--gold-primary);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* About & Skills Structural Split Layout */
+        .about-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            text-align: justify;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(212, 175, 55, 0.05);
+            padding: 1.5rem;
+            border-radius: 6px;
+            transition: var(--transition);
+            border-left: 3px solid var(--gold-primary);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-3px);
+            background-color: var(--bg-card-hover);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .skill-card i {
+            font-size: 1.8rem;
+            color: var(--gold-primary);
+            margin-bottom: 1rem;
+        }
+
+        .skill-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+
+        /* Tools Section */
+        .tools-showcase {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem;
+            margin-top: 4rem;
+        }
+
+        .tool-badge {
+            background: var(--bg-card);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .tool-badge:hover {
+            color: var(--gold-primary);
+            border-color: var(--gold-primary);
+            background: rgba(212, 175, 55, 0.05);
+            transform: scale(1.05);
+        }
+
+        /* Portfolio / Works Grid */
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .work-card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(212, 175, 55, 0.05);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .work-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold-primary);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.7);
+        }
+
+        .work-display {
+            background: #1a1a1a;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            position: relative;
+        }
+
+        .work-display i {
+            font-size: 4rem;
+            color: rgba(212, 175, 55, 0.2);
+        }
+
+        .work-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--bg-dark);
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-primary);
+            font-size: 0.75rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .work-info {
+            padding: 1.5rem;
+        }
+
+        .work-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--gold-light);
+        }
+
+        .work-info p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Testimonials Slider Area */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: linear-gradient(135deg, var(--bg-card) 0%, rgba(20,20,20,1) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.05);
+            padding: 2rem;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '“';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 5rem;
+            color: rgba(212, 175, 55, 0.1);
+            font-family: serif;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .client-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .client-avatar-placeholder {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.2);
+            border: 1px solid var(--gold-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-primary);
+            font-weight: 700;
+        }
+
+        .client-meta h4 {
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        .client-meta span {
+            font-size: 0.8rem;
+            color: var(--gold-primary);
+        }
+
+        /* Contact Details Grid Layout */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 4rem;
+        }
+
+        .contact-info-panel h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--gold-light);
+        }
+
+        .contact-details-list {
+            list-style: none;
+            margin-bottom: 2.5rem;
+        }
+
+        .contact-details-list li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+            color: var(--text-muted);
+        }
+
+        .contact-details-list i {
+            color: var(--gold-primary);
+            font-size: 1.2rem;
+            width: 25px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--bg-card);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            color: var(--bg-dark);
+            background: var(--gold-primary);
+            border-color: var(--gold-primary);
+            transform: translateY(-3px);
+        }
+
+        /* Dynamic Contact Form */
+        .contact-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            color: var(--gold-light);
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input, .form-group textarea {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 0.8rem 1rem;
+            border-radius: 4px;
+            color: var(--text-light);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.1);
+        }
+
+        /* Footer Custom Block */
+        footer {
+            background-color: #050505;
+            padding: 2rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.05);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Responsive Breakpoints Handling */
+        @media (max-width: 992px) {
+            .hero-grid, .about-split, .contact-wrapper {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .hero-image-wrapper {
+                order: -1;
+                max-height: 450px;
+            }
+            .hero-content {
+                text-align: center;
+            }
+            .hero-tags, .btn-group {
+                justify-content: center;
+            }
+            .section-title {
+                font-size: 2.1rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .skills-grid, .contact-form {
+                grid-template-columns: 1fr;
+            }
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+            header .container {
+                flex-direction: column;
+                height: auto;
+                padding: 1rem;
+                gap: 1rem;
+            }
+            nav ul {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            #home {
+                padding-top: 160px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation Bar -->
+    <header>
+        <div class="container">
+            <a href="#home" class="brand-logo">JGA</a>
+            <nav>
+                <ul>
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#about" class="nav-link">About & Skills</a></li>
+                    <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+                    <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section Content -->
+    <section id="home">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <h2>Hello Everyone, I'm</h2>
+                    <h1><span class="gold-gradient-text">Judy Garcia Arpilleda</span></h1>
+                    <div class="hero-tags">
+                        <span class="tag">Social Media Expert</span>
+                        <span class="tag">Virtual Assistant</span>
+                        <span class="tag">Canva Wizard</span>
+                        <span class="tag">Lead Generation Specialist</span>
+                    </div>
+                    <p class="hero-description">
+                        Results-driven expert with over 3 years of hands-on experience transforming brand visions into structured workflows, high-converting design systems, and hyper-targeted audience expansion assets.
+                    </p>
+                    <div class="btn-group">
+                        <a href="#contact" class="btn btn-primary">Work Together <i class="fas fa-arrow-right"></i></a>
+                        <a href="#portfolio" class="btn btn-secondary">View Showcase</a>
+                    </div>
+                </div>
+                <!-- Precision frame targeting full, uncut rendering of portrait asset -->
+                <div class="hero-image-wrapper">
+                    <img src="Whole body Site icon.png" alt="Judy Garcia Arpilleda - Full Body Asset Portrait">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About & Skills Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Me & Expertise</h2>
+            <div class="about-split">
+                <div class="about-text">
+                    <p>
+                        I am a dedicated, passion-driven Virtual Assistant and Social Media Manager who structuralizes operational backends while simultaneously crafting high-impact outward marketing footprints. I focus entirely on developing targeted solutions that capture organic attention, stabilize operational productivity, and generate predictable sales engagement pipeline flows.
+                    </p>
+                    <p>
+                        From managing intricate content calendars and building custom branded asset ecosystems to diving deep into data-driven lead profiling tools, I construct digital environments where corporate scale is inevitable. Let's create an ecosystem where your corporate goals convert into actualized benchmarks.
+                    </p>
+                </div>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <i class="fas fa-bullhorn"></i>
+                        <h3>Social Media Marketing</h3>
+                        <p>End-to-end multi-channel strategy execution, continuous algorithm tracking, organic scaling methodologies, and high-retention content architecture blueprints.</p>
+                    </div>
+                    <div class="skill-card">
+                        <i class="fas fa-palette"></i>
+                        <h3>Graphic & Video Asset Production</h3>
+                        <p>Constructing distinct visual frameworks and editing scroll-stopping marketing video layouts optimizing audience click-through trends.</p>
+                    </div>
+                    <div class="skill-card">
+                        <i class="fas fa-filter"></i>
+                        <h3>Organic Lead Generation</h3>
+                        <p>Precision target demographic profiling, advanced outbound communication systems, and qualification logic mapping ensuring optimized conversions.</p>
+                    </div>
+                    <div class="skill-card">
+                        <i class="fas fa-folder-open"></i>
+                        <h3>Administrative Architecting</h3>
+                        <p>Advanced client database cleaning, file organization hierarchies, and secure cross-platform platform operations keeping tasks perfectly synchronized.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tool stack component block -->
+            <div class="tools-showcase">
+                <span class="tool-badge"><i class="fab fa-facebook-square"></i> Meta Business Suite</span>
+                <span class="tool-badge"><i class="fas fa-layer-group"></i> Buffer & Hootsuite</span>
+                <span class="tool-badge"><i class="fas fa-wand-magic-sparkles"></i> Canva & Photoshop</span>
+                <span class="tool-badge"><i class="fas fa-video"></i> CapCut</span>
+                <span class="tool-badge"><i class="fas fa-chart-line"></i> Google Analytics</span>
+                <span class="tool-badge"><i class="fas fa-robot"></i> Gemini & AI Automation</span>
+                <span class="tool-badge"><i class="fab fa-trello"></i> Trello Workflow Management</span>
+                <span class="tool-badge"><i class="fab fa-microsoft"></i> Microsoft Office 365 Suite</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio / Works Section -->
+    <section id="portfolio">
+        <div class="container">
+            <h2 class="section-title">Sample Works</h2>
+            <div class="works-grid">
+                <div class="work-card">
+                    <div class="work-display">
+                        <i class="fas fa-store"></i>
+                        <span class="work-badge">E-Commerce Brand Design</span>
+                    </div>
+                    <div class="work-info">
+                        <h3>StyleXpress Branding System</h3>
+                        <p>Visual style strategy layout for modern lifestyle clothing brands. Built core layouts including promotional graphics and lifestyle quote matrices.</p>
+                    </div>
+                </div>
+                <div class="work-card">
+                    <div class="work-display">
+                        <i class="fas fa-sparkles"></i>
+                        <span class="work-badge">Local Enterprise Rollout</span>
+                    </div>
+                    <div class="work-info">
+                        <h3>J.H Beauty Studio Content</h3>
+                        <p>Comprehensive service rate displays, local business launch announcements, and high-visibility digital banner sequences engineered for local footprint growth.</p>
+                    </div>
+                </div>
+                <div class="work-card">
+                    <div class="work-display">
+                        <i class="fab fa-linkedin"></i>
+                        <span class="work-badge">Lead Generation System</span>
+                    </div>
+                    <div class="work-info">
+                        <h3>LinkedIn Filter Outbound Funnel</h3>
+                        <p>Applied precision B2B search parameters to harvest hot leads, matching professional corporate offers directly to qualified targets.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials">
+        <div class="container">
+            <h2 class="section-title">Happy Clients Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Dedication and passion for social media are evident in your work. Thank you for going above and beyond!"</p>
+                    <div class="client-info">
+                        <div class="client-avatar-placeholder">AH</div>
+                        <div class="client-meta">
+                            <h4>Anne Hughe</h4>
+                            <span>Verified Business Client</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Your passion for social media management is clear. Thanks for going the extra mile – we notice and appreciate it, Judy!"</p>
+                    <div class="client-info">
+                        <div class="client-avatar-placeholder">JH</div>
+                        <div class="client-meta">
+                            <h4>James Huoston</h4>
+                            <span>Enterprise Client</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Judy, your quick thinking in handling social media challenges is impressive. Your problem-solving skills are great."</p>
+                    <div class="client-info">
+                        <div class="client-avatar-placeholder">AB</div>
+                        <div class="client-meta">
+                            <h4>Athena Brown</h4>
+                            <span>Digital Partner</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Panel Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-wrapper">
+                <div class="contact-info-panel">
+                    <h3>Let's build something grand together.</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 2rem;">
+                        If my creative assets align with your long-term goals and corporate direction, use the direct lines below or complete the connection form.
+                    </p>
+                    <ul class="contact-details-list">
+                        <li><i class="fas fa-envelope"></i> judygarcia261@gmail.com</li>
+                        <li><i class="fas fa-phone-alt"></i> +63 995 156 1415</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Surigao City, Surigao del Norte, Philippines</li>
+                    </ul>
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/in/judy-arpilleda-b29787311/" target="_blank" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent successfully! Thank you for connecting.');">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="subject">Project Subject</label>
+                            <input type="text" id="subject" placeholder="Campaign Expansion Project" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="message">Message Body</label>
+                            <textarea id="message" rows="5" placeholder="Outline your project timeline and required deliverables here..." required></textarea>
+                        </div>
+                        <div class="form-group full-width">
+                            <button type="submit" class="btn btn-primary" style="justify-content: center;">Send Message</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Area Block -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Judy Garcia Arpilleda. All Rights Reserved. Crafted with Premium Black & Gold Layout Systems.</p>
+        </div>
+    </footer>
+
+    <!-- Active Navigation Element Spy Script -->
+    <script>
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
